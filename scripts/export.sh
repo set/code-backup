@@ -56,6 +56,20 @@ EXPORT_DIR="$(pwd)"
 echo "📁 Export directory: $EXPORT_DIR"
 echo ""
 
+# Function to create backup before export
+create_export_backup() {
+    echo "📦 Creating backup before export..."
+    local backup_script="$EXPORT_DIR/scripts/backup-manager.sh"
+    
+    if [ -f "$backup_script" ]; then
+        local timestamp=$(date +%Y%m%d-%H%M%S)
+        "$backup_script" create exports "pre-export-$timestamp" >/dev/null 2>&1 || true
+        echo "✅ Backup created in backups/exports/"
+    else
+        echo "⚠️  Backup script not found, skipping backup"
+    fi
+}
+
 # Function to export settings
 export_settings() {
     echo "📋 Exporting settings..."
@@ -196,6 +210,9 @@ if [[ $REPLY =~ ^[Nn]$ ]]; then
     echo "❌ Export cancelled"
     exit 0
 fi
+
+# Create backup before export
+create_export_backup
 
 # Perform exports
 export_settings

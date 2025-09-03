@@ -41,6 +41,30 @@ install: ## Install exported configuration
 	@echo "$(RED)Warning: This will modify your VSCode configuration!$(NC)"
 	@./scripts/install.sh
 
+backup: ## Create a backup of current configuration
+	@echo "$(GREEN)Creating backup...$(NC)"
+	@./scripts/backup-manager.sh create
+
+list-backups: ## List all available backups
+	@echo "$(GREEN)Listing backups...$(NC)"
+	@./scripts/backup-manager.sh list
+
+restore-backup: ## Restore from backup (interactive)
+	@echo "$(GREEN)Available backups:$(NC)"
+	@./scripts/backup-manager.sh list
+	@echo ""
+	@echo "To restore, run: make restore-from BACKUP=<backup_path>"
+	@echo "Example: make restore-from BACKUP=exports/backup-20250903-140530"
+
+restore-from: ## Restore from specific backup (usage: make restore-from BACKUP=path)
+	@if [ -z "$(BACKUP)" ]; then \
+		echo "$(RED)Error: Please specify BACKUP path$(NC)"; \
+		echo "Usage: make restore-from BACKUP=<backup_path>"; \
+		exit 1; \
+	fi
+	@echo "$(YELLOW)Restoring from backup: $(BACKUP)$(NC)"
+	@./scripts/backup-manager.sh restore "$(BACKUP)"
+
 ##@ Development
 test: ## Run all tests
 	@echo "$(GREEN)Running tests...$(NC)"
@@ -104,6 +128,20 @@ clean: ## Clean up temporary files
 	@find . -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
 	@rm -f vscode-config-*.zip 2>/dev/null || true
 	@echo "$(GREEN)Cleanup complete!$(NC)"
+
+clean-old-backups: ## Clean backups older than 30 days
+	@echo "$(GREEN)Cleaning old backups...$(NC)"
+	@./scripts/backup-manager.sh clean
+
+clean-all-backups: ## Clean all backups (use with caution)
+	@echo "$(RED)Warning: This will delete ALL backups!$(NC)"
+	@read -p "Are you sure? [y/N]: " confirm && [ "$$confirm" = "y" ] || exit 1
+	@rm -rf backups/exports/* backups/installs/* backups/originals/* backups/archives/*
+	@echo "$(GREEN)All backups cleaned!$(NC)"
+
+backup-stats: ## Show backup statistics
+	@echo "$(GREEN)Backup statistics...$(NC)"
+	@./scripts/backup-manager.sh stats
 
 archive: ## Create distribution archive
 	@echo "$(GREEN)Creating distribution archive...$(NC)"

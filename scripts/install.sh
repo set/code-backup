@@ -41,26 +41,35 @@ fi
 echo "✅ VSCode CLI found"
 echo ""
 
-# Create backup of existing configuration
-if [ -d "$VSCODE_USER_DIR" ]; then
-    BACKUP_DIR="$HOME/vscode-backup-$(date +%Y%m%d-%H%M%S)"
-    echo "📦 Creating backup of existing configuration at: $BACKUP_DIR"
-    mkdir -p "$BACKUP_DIR"
-    
-    if [ -f "$VSCODE_USER_DIR/settings.json" ]; then
-        cp "$VSCODE_USER_DIR/settings.json" "$BACKUP_DIR/" 2>/dev/null || true
+# Create backup of existing configuration using backup manager
+echo "📦 Creating backup of existing configuration..."
+BACKUP_SCRIPT="$(dirname "$0")/backup-manager.sh"
+if [ -f "$BACKUP_SCRIPT" ]; then
+    TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+    "$BACKUP_SCRIPT" create installs "pre-install-$TIMESTAMP" >/dev/null 2>&1 || true
+    echo "✅ Backup created in backups/installs/"
+else
+    # Fallback to old backup method if backup manager not available
+    if [ -d "$VSCODE_USER_DIR" ]; then
+        BACKUP_DIR="$HOME/vscode-backup-$(date +%Y%m%d-%H%M%S)"
+        echo "📦 Creating fallback backup at: $BACKUP_DIR"
+        mkdir -p "$BACKUP_DIR"
+        
+        if [ -f "$VSCODE_USER_DIR/settings.json" ]; then
+            cp "$VSCODE_USER_DIR/settings.json" "$BACKUP_DIR/" 2>/dev/null || true
+        fi
+        
+        if [ -f "$VSCODE_USER_DIR/keybindings.json" ]; then
+            cp "$VSCODE_USER_DIR/keybindings.json" "$BACKUP_DIR/" 2>/dev/null || true
+        fi
+        
+        # Backup extensions list
+        code --list-extensions > "$BACKUP_DIR/extensions.txt" 2>/dev/null || true
+        
+        echo "✅ Fallback backup created"
     fi
-    
-    if [ -f "$VSCODE_USER_DIR/keybindings.json" ]; then
-        cp "$VSCODE_USER_DIR/keybindings.json" "$BACKUP_DIR/" 2>/dev/null || true
-    fi
-    
-    # Backup extensions list
-    code --list-extensions > "$BACKUP_DIR/extensions.txt" 2>/dev/null || true
-    
-    echo "✅ Backup created"
-    echo ""
 fi
+echo ""
 
 # Create VSCode user directory if it doesn't exist
 mkdir -p "$VSCODE_USER_DIR"

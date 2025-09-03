@@ -58,3 +58,15 @@ coverage/
 NOTES.md
 DRAFT*.md
 TODO.md
+
+# Ignore backup directories and files
+backups/
+backup/
+*.backup/
+vscode-backup-*/
+config-backup-*/
+backup-*.zip
+backup-*.tar.gz
+.backup/
+original-configs/
+restored-configs/
