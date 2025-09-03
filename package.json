@@ -1,0 +1,60 @@
+{
+  "name": "vscode-config-export",
+  "version": "1.0.0",
+  "description": "A powerful, cross-platform tool for exporting, sharing, and installing VSCode configurations",
+  "main": "scripts/export.py",
+  "scripts": {
+    "export": "./scripts/export.sh",
+    "export:python": "python3 scripts/export.py",
+    "install": "./scripts/install.sh", 
+    "test": "./tests/test-export.sh",
+    "test:ci": "./tests/test-export.sh --ci",
+    "lint": "shellcheck scripts/*.sh tests/*.sh",
+    "format": "shfmt -w scripts/*.sh tests/*.sh",
+    "docs": "echo 'See docs/ directory for documentation'",
+    "prepare": "chmod +x scripts/*.sh scripts/*.py tests/*.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vscode-config-export/vscode-config-export.git"
+  },
+  "keywords": [
+    "vscode",
+    "configuration",
+    "export",
+    "import",
+    "sync",
+    "settings",
+    "extensions",
+    "developer-tools",
+    "cross-platform"
+  ],
+  "author": "VSCode Config Export Contributors",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/vscode-config-export/vscode-config-export/issues"
+  },
+  "homepage": "https://github.com/vscode-config-export/vscode-config-export#readme",
+  "engines": {
+    "node": ">=14.0.0",
+    "python": ">=3.6"
+  },
+  "os": [
+    "darwin",
+    "linux", 
+    "win32"
+  ],
+  "devDependencies": {
+    "shellcheck": "^0.8.0"
+  },
+  "files": [
+    "scripts/",
+    "docs/",
+    "tests/",
+    "LICENSE",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ]
+}
