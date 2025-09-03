@@ -61,6 +61,8 @@ TODO.md
 
 # Ignore backup directories and files
 backups/
+!backups/README.md
+!backups/*/.gitkeep
 backup/
 *.backup/
 vscode-backup-*/

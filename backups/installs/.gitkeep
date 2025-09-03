@@ -1,0 +1,2 @@
+# This file ensures the installs directory is tracked by git
+# The directory structure is preserved even when backups are cleaned
