@@ -1,0 +1,8 @@
+dracula-theme.theme-dracula@2.25.1
+eamodio.gitlens@17.4.1
+formulahendry.auto-close-tag@0.5.15
+github.copilot@1.364.0
+github.copilot-chat@0.30.3
+isudox.vscode-jetbrains-keybindings@0.1.9
+pkief.material-icon-theme@5.26.0
+prisma.prisma@6.15.0

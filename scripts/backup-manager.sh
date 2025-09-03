@@ -209,11 +209,14 @@ clean_old_backups() {
     echo -e "${YELLOW}Cleaning backups older than $days days...${NC}"
     
     local count=0
+    local files_removed=()
+    
     for backup_type in exports installs originals; do
         local type_dir="$BACKUP_BASE_DIR/$backup_type"
         if [ -d "$type_dir" ]; then
             while IFS= read -r -d '' backup_dir; do
                 if [ -d "$backup_dir" ]; then
+                    files_removed+=("$backup_dir")
                     rm -rf "$backup_dir"
                     echo "Removed: $(basename "$backup_dir")"
                     ((count++))
@@ -222,7 +225,19 @@ clean_old_backups() {
         fi
     done
     
-    echo -e "${GREEN}✅ Cleaned $count old backups${NC}"
+    if [ "$count" -gt 0 ]; then
+        echo -e "${BLUE}Committing backup cleanup to git...${NC}"
+        cd "$(dirname "$BACKUP_BASE_DIR")" || exit 1
+        git add backups/
+        git commit -m "chore: clean $count old backups (older than $days days)
+
+Removed backups:
+$(printf '%s\n' "${files_removed[@]}" | sed 's|.*/||' | head -10)
+$([ ${#files_removed[@]} -gt 10 ] && echo "... and $((${#files_removed[@]} - 10)) more")" || echo "No changes to commit"
+        echo -e "${GREEN}✅ Cleaned $count old backups and committed to git${NC}"
+    else
+        echo -e "${GREEN}✅ No old backups found to clean${NC}"
+    fi
 }
 
 # Show backup statistics

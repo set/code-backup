@@ -1,6 +1,6 @@
 # Backups Directory
 
-This directory stores backup copies of VSCode configurations that are automatically ignored by git.
+This directory stores backup copies of VSCode configurations that are tracked in git for version control and sharing.
 
 ## Directory Structure
 
@@ -34,18 +34,30 @@ make list-backups
 make restore-backup
 ```
 
+## Version Control Integration
+
+✅ **Git Tracked**: All backup files are included in version control
+✅ **Team Sharing**: Backups are shared across team members  
+✅ **History**: Full backup history preserved in git
+✅ **Collaboration**: Team members can access and restore shared backups
+
 ## Security Note
 
-⚠️ **Important**: Backup files may contain sensitive information from your VSCode settings. This directory is ignored by git to prevent accidental sharing of personal configuration data.
+⚠️ **Important**: Since backups are now tracked in git, ensure you sanitize any sensitive information from your VSCode settings before committing. Review backup files for:
+- Personal API keys or tokens
+- Absolute file paths specific to your system
+- Private configuration that shouldn't be shared
 
 ## Cleanup
 
-Backups are retained indefinitely by default. You can clean old backups using:
+Backups are retained in git history. You can clean local backups using:
 
 ```bash
-# Clean backups older than 30 days
+# Clean backups older than 30 days (commits changes)
 make clean-old-backups
 
-# Clean all backups (use with caution)
+# Clean all backups (use with caution - commits changes)
 make clean-all-backups
 ```
+
+Note: Cleaning backups will create git commits to remove the files from version control.

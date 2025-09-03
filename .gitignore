@@ -60,9 +60,7 @@ DRAFT*.md
 TODO.md
 
 # Ignore backup directories and files
-backups/
-!backups/README.md
-!backups/*/.gitkeep
+# Note: backups/ directory is now tracked in git for version control
 backup/
 *.backup/
 vscode-backup-*/

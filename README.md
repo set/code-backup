@@ -58,7 +58,7 @@ chmod +x scripts/install.sh
 
 ## 💾 Backup System
 
-All export and install operations automatically create backups that are stored locally and ignored by git:
+All export and install operations automatically create backups that are stored in git for version control and team sharing:
 
 ```bash
 # Manual backup management
@@ -74,7 +74,7 @@ make restore-from BACKUP=exports/backup-20250903-140530
 make clean-old-backups   # Remove backups older than 30 days
 ```
 
-**Backup Storage**: All backups are stored in the `backups/` directory which is automatically ignored by git for privacy and security.
+**Backup Storage**: All backups are stored in the `backups/` directory and tracked in git for version control, team sharing, and collaboration. ⚠️ **Security Note**: Review backups for sensitive information before committing.
 
 ## 📁 What Gets Exported
 

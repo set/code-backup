@@ -132,12 +132,15 @@ clean: ## Clean up temporary files
 clean-old-backups: ## Clean backups older than 30 days
 	@echo "$(GREEN)Cleaning old backups...$(NC)"
 	@./scripts/backup-manager.sh clean
+	@echo "$(YELLOW)Note: Changes will be committed to git$(NC)"
 
 clean-all-backups: ## Clean all backups (use with caution)
-	@echo "$(RED)Warning: This will delete ALL backups!$(NC)"
+	@echo "$(RED)Warning: This will delete ALL backups and commit to git!$(NC)"
 	@read -p "Are you sure? [y/N]: " confirm && [ "$$confirm" = "y" ] || exit 1
 	@rm -rf backups/exports/* backups/installs/* backups/originals/* backups/archives/*
-	@echo "$(GREEN)All backups cleaned!$(NC)"
+	@git add backups/
+	@git commit -m "chore: clean all backups" || echo "No changes to commit"
+	@echo "$(GREEN)All backups cleaned and committed!$(NC)"
 
 backup-stats: ## Show backup statistics
 	@echo "$(GREEN)Backup statistics...$(NC)"
